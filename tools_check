@@ -1,0 +1,51 @@
+for ENV in \
+    base \
+    align_env \
+    somatic_env \
+    vep_env \
+    rnaseq \
+    rnaseq_mutations \
+    counts_env \
+    eva \
+    vaccine_env \
+    pvac_env \
+    pvactools_env
+do
+    echo
+    echo "========================================"
+    echo "ENVIRONMENT: $ENV"
+    echo "========================================"
+
+    conda run -n "$ENV" bash -c '
+        for TOOL in \
+            fastqc \
+            fastp \
+            multiqc \
+            bwa \
+            samtools \
+            gatk \
+            picard \
+            bcftools \
+            mosdepth \
+            varscan \
+            vep \
+            snpEff \
+            snpeff \
+            bedtools \
+            tabix \
+            bgzip \
+            STAR \
+            featureCounts \
+            pvacseq \
+            java \
+            python3 \
+            Rscript
+        do
+            TOOL_PATH=$(command -v "$TOOL" 2>/dev/null)
+
+            if [[ -n "$TOOL_PATH" ]]; then
+                printf "%-18s %s\n" "$TOOL" "$TOOL_PATH"
+            fi
+        done
+    '
+done
